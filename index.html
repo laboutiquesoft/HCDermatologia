@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia Clínica Dermatológica</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121212',
+                        light: '#F8F9FA',
+                        borderGray: '#E5E7EB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & focus ring tuning */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #000000 !important;
+            ring: 2px #000000;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl border border-gray-200 overflow-hidden">
+        
+        <!-- Header Principal -->
+        <header class="bg-black text-white px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4 border-b border-gray-800">
+            <!-- Logo + Nombre de la Clínica + Título -->
+            <div class="flex items-center gap-5">
+                <!-- Logo -->
+                <div class="bg-white p-2 rounded-xl flex items-center justify-center shrink-0 border border-gray-700">
+                    <img 
+                        src="https://res.cloudinary.com/clinica-internacional-de-cirugia/image/upload/v1721773522/logo-notion_dgiq1c.png" 
+                        alt="Logo Riviere Clinic" 
+                        class="h-12 w-auto object-contain"
+                    >
+                </div>
+
+                <!-- Títulos -->
+                <div>
+                    <span class="text-xs font-semibold tracking-widest text-gray-400 uppercase block mb-0.5">
+                        Riviere Clinic
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        HISTORIA CLÍNICA DERMATOLÓGICA
+                    </h1>
+                    <p class="text-[11px] text-gray-400 uppercase tracking-wider mt-0.5">
+                        Sistema de Registro Médico Especializado
+                    </p>
+                </div>
+            </div>
+
+            <!-- Indicador de Estado -->
+            <div class="mt-2 md:mt-0 text-right text-xs text-gray-400 shrink-0">
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-gray-200 font-medium text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Sistema Activo
+                </span>
+            </div>
+        </header>
+
+        <form id="clinicalForm" class="p-6 md:p-10 space-y-12">
+
+            <!-- 1. IDENTIFICACIÓN DEL PACIENTE -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="user" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">1. Identificación del Paciente</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tipo Identificación</label>
+                        <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm transition">
+                            <option>Cédula de Ciudadanía</option>
+                            <option>Tarjeta de Identidad</option>
+                            <option>Cédula de Extranjería</option>
+                            <option>Pasaporte</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Nº Identificación</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm" placeholder="1020304050">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Primer Nombre</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Segundo Nombre</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Primer Apellido</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Segundo Apellido</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Fecha Nacimiento</label>
+                        <input type="date" id="dob" onchange="calculateAge()" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Edad</label>
+                        <input type="text" id="age" readonly class="w-full bg-gray-100 border border-gray-300 rounded-lg p-2.5 text-sm font-semibold text-gray-700 cursor-not-allowed" placeholder="Automático">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Sexo</label>
+                        <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                            <option>Masculino</option>
+                            <option>Femenino</option>
+                            <option>Intersexual</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Género</label>
+                        <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                            <option>Cisgénero</option>
+                            <option>Transgénero</option>
+                            <option>No binario</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Teléfono</label>
+                        <input type="tel" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Correo Electrónico</label>
+                        <input type="email" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Dirección</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Ciudad</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Departamento</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">EPS</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tipo Afiliación</label>
+                        <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                            <option>Cotizante</option>
+                            <option>Beneficiario</option>
+                            <option>Particular</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Responsable</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Acudiente (Si aplica)</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. DATOS DE LA ATENCIÓN -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="calendar" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">2. Datos de la Atención</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Fecha</label>
+                        <input type="date" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Hora</label>
+                        <input type="time" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Profesional</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Especialidad</label>
+                        <input type="text" value="Dermatología" readonly class="w-full bg-gray-100 border border-gray-300 rounded-lg p-2.5 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tipo de Consulta</label>
+                        <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                            <option>Primera vez</option>
+                            <option>Control</option>
+                            <option>Teleconsulta</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Finalidad</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Causa Externa</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Lugar de Atención</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Modalidad</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Servicio</label>
+                        <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. MOTIVO DE CONSULTA -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="message-square" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">3. Motivo de Consulta</h2>
+                </div>
+                <textarea rows="2" class="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm focus:border-black" placeholder="Cita textual de lo que refiere el paciente..."></textarea>
+            </section>
+
+            <!-- 4. ENFERMEDAD ACTUAL -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="activity" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">4. Enfermedad Actual</h2>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <p class="text-xs text-gray-500 mb-2 font-semibold">Incluir: Inicio, Evolución, Síntomas, Tratamientos previos, Mejoría, Empeoramiento.</p>
+                    <textarea rows="5" class="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm" placeholder="Descripción detallada del padecimiento actual..."></textarea>
+                </div>
+            </section>
+
+            <!-- 5. ANTECEDENTES -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="history" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">5. Antecedentes</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Personales -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+                        <h3 class="font-bold text-sm uppercase text-gray-800 border-b pb-2 mb-4">Personales</h3>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Hipertensión</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Diabetes</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Tiroides</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Dislipidemia</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Asma</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Autoinmunes</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Psoriasis</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Vitíligo</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Derm. Atópica</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Melanoma</label>
+                        </div>
+                        <input type="text" placeholder="Otros antecedentes personales..." class="mt-4 w-full border border-gray-300 rounded-lg p-2 text-xs">
+                    </div>
+
+                    <!-- Dermatológicos -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+                        <h3 class="font-bold text-sm uppercase text-gray-800 border-b pb-2 mb-4">Dermatológicos</h3>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Acné</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Rosácea</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Melasma</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Psoriasis</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Dermatitis</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Alopecia</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Vitíligo</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cáncer de Piel</label>
+                        </div>
+                        <input type="text" placeholder="Otros antecedentes dermatológicos..." class="mt-4 w-full border border-gray-300 rounded-lg p-2 text-xs">
+                    </div>
+
+                    <!-- Alergias -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+                        <h3 class="font-bold text-sm uppercase text-gray-800 border-b pb-2 mb-4">Alergias</h3>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Ninguna</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Medicamentos</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Alimentos</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cosméticos</label>
+                        </div>
+                        <input type="text" placeholder="Especificar detalles de alergias..." class="mt-4 w-full border border-gray-300 rounded-lg p-2 text-xs">
+                    </div>
+
+                    <!-- Familiares -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+                        <h3 class="font-bold text-sm uppercase text-gray-800 border-b pb-2 mb-4">Familiares</h3>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Melanoma</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cáncer de Piel</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Psoriasis</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Vitíligo</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Alopecia</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Atopia</label>
+                        </div>
+                        <input type="text" placeholder="Otros familiares..." class="mt-4 w-full border border-gray-300 rounded-lg p-2 text-xs">
+                    </div>
+                </div>
+
+                <!-- Quirúrgicos libre -->
+                <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+                    <h3 class="font-bold text-sm uppercase text-gray-800 border-b pb-2 mb-3">Quirúrgicos</h3>
+                    <textarea rows="2" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm" placeholder="Descripción de procedimientos quirúrgicos previos..."></textarea>
+                </div>
+
+                <!-- Medicamentos Actuales Tabla -->
+                <div class="border border-gray-200 rounded-xl p-5 bg-white shadow-sm overflow-x-auto">
+                    <div class="flex justify-between items-center border-b pb-2 mb-4">
+                        <h3 class="font-bold text-sm uppercase text-gray-800">Medicamentos Actuales</h3>
+                        <button type="button" onclick="addMedicineRow()" class="px-3 py-1 bg-black text-white text-xs font-semibold rounded-lg hover:bg-gray-800 flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Agregar
+                        </button>
+                    </div>
+                    <table class="w-full text-left text-sm" id="medicineTable">
+                        <thead class="bg-gray-100 text-xs uppercase font-bold text-gray-600">
+                            <tr>
+                                <th class="p-2.5 rounded-l-lg">Medicamento</th>
+                                <th class="p-2.5">Dosis</th>
+                                <th class="p-2.5">Frecuencia</th>
+                                <th class="p-2.5">Tiempo</th>
+                                <th class="p-2.5 rounded-r-lg text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="p-2"><input type="text" class="w-full border border-gray-300 rounded p-1.5 text-xs"></td>
+                                <td class="p-2"><input type="text" class="w-full border border-gray-300 rounded p-1.5 text-xs"></td>
+                                <td class="p-2"><input type="text" class="w-full border border-gray-300 rounded p-1.5 text-xs"></td>
+                                <td class="p-2"><input type="text" class="w-full border border-gray-300 rounded p-1.5 text-xs"></td>
+                                <td class="p-2 text-center"><button type="button" onclick="removeRow(this)" class="text-red-600 hover:text-red-800"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. HÁBITOS -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="sun" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">6. Hábitos</h2>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-6">
+                    <!-- Alimentación -->
+                    <div>
+                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Alimentación y Consumo</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Lácteos</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Azúcares</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Gaseosas</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Comida Rápida</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Embutidos</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Proteína Polvo</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Complejo B</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Alcohol</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Tabaco</label>
+                        </div>
+                    </div>
+
+                    <hr class="border-gray-200">
+
+                    <!-- Protector Solar Condicional -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Protector Solar</label>
+                            <select id="sunscreenSelect" onchange="toggleSunscreenFields()" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                                <option value="No">No</option>
+                                <option value="Sí">Sí</option>
+                            </select>
+                        </div>
+                        <div id="sunscreenBrand" class="hidden">
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Marca</label>
+                            <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                        </div>
+                        <div id="sunscreenFps" class="hidden">
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">FPS</label>
+                            <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                        </div>
+                        <div id="sunscreenFreq" class="hidden">
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Frecuencia Uso</label>
+                            <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <hr class="border-gray-200">
+
+                    <!-- Exposición, Sueño, Estrés, Ocupación -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Exposición Solar</label>
+                            <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                                <option>Baja</option>
+                                <option>Media</option>
+                                <option>Alta</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Sueño (Horas)</label>
+                            <input type="number" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm" placeholder="Ej: 7">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Nivel de Estrés</label>
+                            <select class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                                <option>Bajo</option>
+                                <option>Medio</option>
+                                <option>Alto</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Ocupación</label>
+                            <input type="text" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. REVISIÓN POR SISTEMAS -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="check-square" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">7. Revisión por Sistemas</h2>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-4">
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Fiebre</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pérdida de Peso</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Prurito</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Dolor</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Fatiga</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Artralgias</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Fotosensibilidad</label>
+                    </div>
+                    <input type="text" placeholder="Otros síntomas sistémicos..." class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-xs">
+                </div>
+            </section>
+
+            <!-- 8. SIGNOS VITALES -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="heart-pulse" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">8. Signos Vitales</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">Peso (kg)</label>
+                        <input type="number" id="weight" step="0.1" oninput="calculateBMI()" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">Talla (cm)</label>
+                        <input type="number" id="height" oninput="calculateBMI()" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">IMC (Auto)</label>
+                        <input type="text" id="bmi" readonly class="w-full bg-gray-100 border border-gray-300 rounded-lg p-2 text-sm text-center font-bold text-black cursor-not-allowed">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">TA (mmHg)</label>
+                        <input type="text" placeholder="120/80" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">FC (pm)</label>
+                        <input type="number" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">FR (pm)</label>
+                        <input type="number" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">Temp (°C)</label>
+                        <input type="number" step="0.1" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-gray-600 mb-1">SatO2 (%)</label>
+                        <input type="number" class="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm text-center">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. EXAMEN DERMATOLÓGICO -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="search" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">9. Examen Dermatológico</h2>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-8">
+                    
+                    <!-- Fototipo Cutáneo -->
+                    <div>
+                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Fototipo Cutáneo (Fitzpatrick)</h3>
+                        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
+                                <input type="radio" name="phototype" class="accent-black">
+                                <span class="font-bold text-sm">Tipo I</span>
+                            </label>
+                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
+                                <input type="radio" name="phototype" class="accent-black">
+                                <span class="font-bold text-sm">Tipo II</span>
+                            </label>
+                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
+                                <input type="radio" name="phototype" class="accent-black">
+                                <span class="font-bold text-sm">Tipo III</span>
+                            </label>
+                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
+                                <input type="radio" name="phototype" class="accent-black">
+                                <span class="font-bold text-sm">Tipo IV</span>
+                            </label>
+                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
+                                <input type="radio" name="phototype" class="accent-black">
+                                <span class="font-bold text-sm">Tipo V</span>
+                            </label>
+                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
+                                <input type="radio" name="phototype" class="accent-black">
+                                <span class="font-bold text-sm">Tipo VI</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Localización Anatómica -->
+                    <div>
+                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Localización Anatómica</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-sm bg-white p-4 rounded-lg border border-gray-200">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cara</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cuero Cabelludo</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cuello</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Tórax</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Espalda</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Abdomen</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Extremidades</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Manos</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pies</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Genitales</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Generalizado</label>
+                        </div>
+                    </div>
+
+                    <!-- Lesión Primaria -->
+                    <div>
+                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Lesión Primaria</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-sm bg-white p-4 rounded-lg border border-gray-200">
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Mácula</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pápula</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Placa</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Nódulo</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Quiste</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Vesícula</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Ampolla</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pústula</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Roncha</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Escama</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Costra</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Úlcera</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Erosión</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Comedón abierto</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Comedón cerrado</label>
+                        </div>
+                    </div>
+
+                    <!-- Características de la Lesión -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Color -->
+                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-xs uppercase text-gray-600 mb-2 border-b pb-1">Color</h4>
+                            <div class="space-y-1.5 text-sm">
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Eritematosa</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Hiperpigmentada</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Hipopigmentada</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Violácea</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Café</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Negra</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Blanca</label>
+                            </div>
+                        </div>
+
+                        <!-- Distribución -->
+                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-xs uppercase text-gray-600 mb-2 border-b pb-1">Distribución</h4>
+                            <div class="space-y-1.5 text-sm">
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Localizada</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Generalizada</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Simétrica</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Asimétrica</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Lineal</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Dermatomal</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Fotoexpuesta</label>
+                            </div>
+                        </div>
+
+                        <!-- Número de Lesiones -->
+                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-xs uppercase text-gray-600 mb-2 border-b pb-1">Número de Lesiones</h4>
+                            <div class="space-y-1.5 text-sm">
+                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Única</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Escasas</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Múltiples</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Innumerables</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Morphología adicional -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-4 rounded-lg border border-gray-200">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tamaño</label>
+                            <input type="text" placeholder="Ej: 2x3 cm" class="w-full border border-gray-300 rounded p-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Bordes</label>
+                            <select class="w-full border border-gray-300 rounded p-2 text-sm">
+                                <option>Bien definidos</option>
+                                <option>Mal definidos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Superficie</label>
+                            <select class="w-full border border-gray-300 rounded p-2 text-sm">
+                                <option>Lisa</option>
+                                <option>Verrugosa</option>
+                                <option>Descamativa</option>
+                                <option>Costrosa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Consistencia</label>
+                            <select class="w-full border border-gray-300 rounded p-2 text-sm">
+                                <option>Blanda</option>
+                                <option>Firme</option>
+                                <option>Dura</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Hallazgos Libres -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Hallazgos y Descripción Semiológica Completa</label>
+                        <textarea rows="5" class="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm" placeholder="Escriba los hallazgos detallados de la dermatoscopia u otros hallazgos clínicos..."></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- BARRA DE ACCIÓN / GUARDADO -->
+            <div class="pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-end gap-4">
+                <button type="button" class="px-6 py-3 border border-black text-black rounded-xl font-bold hover:bg-gray-100 transition">
+                    Guardar Borrador
+                </button>
+                <button type="submit" class="px-8 py-3 bg-black text-white rounded-xl font-bold hover:bg-neutral-800 transition shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i> Guardar Historia Clínica
+                </button>
+            </div>
+
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
