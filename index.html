@@ -4,31 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Historia Clínica Dermatológica</title>
-    <!-- Tailwind CSS CDN -->
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#121212',
-                        light: '#F8F9FA',
-                        borderGray: '#E5E7EB'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom Scrollbar & focus ring tuning */
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #000000 !important;
-            ring: 2px #000000;
-        }
-    </style>
+    <script src="tailwind.js"></script>
+    <link rel="stylesheet" href="styles.css">    
 </head>
 <body class="bg-gray-100 text-gray-900 font-sans antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
 
@@ -59,15 +39,46 @@
                         Sistema de Registro Médico Especializado
                     </p>
                 </div>
-            </div>
-
-            <!-- Indicador de Estado -->
-            <div class="mt-2 md:mt-0 text-right text-xs text-gray-400 shrink-0">
-                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-gray-200 font-medium text-xs">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Sistema Activo
-                </span>
-            </div>
+            </div>            
         </header>
+
+        <!-- MENÚ DE NAVEGACIÓN PRINCIPAL -->
+        <nav class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
+            <div class="px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+
+                    <!-- Navegación -->
+                    <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto w-full">
+
+                        <!-- Historia Clínica - Activa -->
+                        <a href="#historia-clinica"
+                        class="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black text-white text-sm font-semibold whitespace-nowrap transition-all duration-200">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Historia Clínica</span>
+
+                            <!-- Indicador activo -->
+                            <span class="absolute bottom-0 left-4 right-4 bg-white rounded-full"></span>
+                        </a>
+
+                        <!-- Procedimientos -->
+                        <a href="procedimientos.html"
+                        class="group flex items-center gap-2 px-4 py-2.5 rounded-xl text-gray-600 text-sm font-semibold whitespace-nowrap hover:bg-gray-100 hover:text-black transition-all duration-200">
+                            <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                            <span>Procedimientos</span>
+                        </a>
+
+                        <!-- Controles y Seguimientos -->
+                        <a href="controles.html"
+                        class="group flex items-center gap-2 px-4 py-2.5 rounded-xl text-gray-600 text-sm font-semibold whitespace-nowrap hover:bg-gray-100 hover:text-black transition-all duration-200">
+                            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                            <span>Controles y Seguimientos</span>
+                        </a>
+
+                    </div>                   
+
+                </div>
+            </div>
+        </nav>
 
         <form id="clinicalForm" class="p-6 md:p-10 space-y-12">
 
@@ -508,159 +519,115 @@
                     <h2 class="text-lg font-bold text-black uppercase tracking-wider">9. Examen Dermatológico</h2>
                 </div>
 
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-8">
-                    
-                    <!-- Fototipo Cutáneo -->
-                    <div>
-                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Fototipo Cutáneo (Fitzpatrick)</h3>
-                        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
-                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
-                                <input type="radio" name="phototype" class="accent-black">
-                                <span class="font-bold text-sm">Tipo I</span>
-                            </label>
-                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
-                                <input type="radio" name="phototype" class="accent-black">
-                                <span class="font-bold text-sm">Tipo II</span>
-                            </label>
-                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
-                                <input type="radio" name="phototype" class="accent-black">
-                                <span class="font-bold text-sm">Tipo III</span>
-                            </label>
-                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
-                                <input type="radio" name="phototype" class="accent-black">
-                                <span class="font-bold text-sm">Tipo IV</span>
-                            </label>
-                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
-                                <input type="radio" name="phototype" class="accent-black">
-                                <span class="font-bold text-sm">Tipo V</span>
-                            </label>
-                            <label class="border bg-white rounded-lg p-2.5 text-center cursor-pointer hover:border-black flex flex-col items-center gap-1">
-                                <input type="radio" name="phototype" class="accent-black">
-                                <span class="font-bold text-sm">Tipo VI</span>
-                            </label>
-                        </div>
-                    </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-8">                    
+                    <textarea rows="15" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm" placeholder="Descripción del estado de la piel del paciente..."></textarea>
+                </div>
+            </section>
 
-                    <!-- Localización Anatómica -->
-                    <div>
-                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Localización Anatómica</h3>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-sm bg-white p-4 rounded-lg border border-gray-200">
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cara</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cuero Cabelludo</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Cuello</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Tórax</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Espalda</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Abdomen</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Extremidades</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Manos</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pies</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Genitales</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Generalizado</label>
-                        </div>
-                    </div>
+            <!-- 10. DIAGNÓSTICO -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="search" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">10. Diagnóstico</h2>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                
+                    <label for="diagnostico" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Diagnóstico CIE-10
+                    </label>
 
-                    <!-- Lesión Primaria -->
-                    <div>
-                        <h3 class="font-bold text-xs uppercase text-gray-700 mb-3">Lesión Primaria</h3>
-                        <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-sm bg-white p-4 rounded-lg border border-gray-200">
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Mácula</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pápula</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Placa</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Nódulo</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Quiste</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Vesícula</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Ampolla</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Pústula</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Roncha</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Escama</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Costra</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Úlcera</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Erosión</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Comedón abierto</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Comedón cerrado</label>
-                        </div>
-                    </div>
+                    <select
+                        id="diagnostico"
+                        name="diagnostico"
+                        class="w-full bg-white border border-gray-300 rounded-lg p-3 text-sm text-gray-700 focus:ring-2 focus:ring-black focus:border-black"
+                    >
+                        <option value="">Seleccione un diagnóstico...</option>
 
-                    <!-- Características de la Lesión -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Color -->
-                        <div class="bg-white p-4 rounded-lg border border-gray-200">
-                            <h4 class="font-bold text-xs uppercase text-gray-600 mb-2 border-b pb-1">Color</h4>
-                            <div class="space-y-1.5 text-sm">
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Eritematosa</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Hiperpigmentada</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Hipopigmentada</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Violácea</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Café</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Negra</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Blanca</label>
-                            </div>
-                        </div>
+                        <!-- Acné -->
+                        <option value="L70.0">L70.0 - Acné vulgar</option>
+                        <option value="L70.1">L70.1 - Acné conglobata</option>
+                        <option value="L70.2">L70.2 - Acné varioliforme</option>
+                        <option value="L70.8">L70.8 - Otras formas de acné</option>
+                        <option value="L70.9">L70.9 - Acné, no especificado</option>
 
-                        <!-- Distribución -->
-                        <div class="bg-white p-4 rounded-lg border border-gray-200">
-                            <h4 class="font-bold text-xs uppercase text-gray-600 mb-2 border-b pb-1">Distribución</h4>
-                            <div class="space-y-1.5 text-sm">
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Localizada</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Generalizada</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Simétrica</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Asimétrica</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Lineal</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Dermatomal</label>
-                                <label class="flex items-center gap-2"><input type="checkbox" class="accent-black rounded"> Fotoexpuesta</label>
-                            </div>
-                        </div>
+                        <!-- Dermatitis y eczema -->
+                        <option value="L20.9">L20.9 - Dermatitis atópica, no especificada</option>
+                        <option value="L21.9">L21.9 - Dermatitis seborreica, no especificada</option>
+                        <option value="L23.9">L23.9 - Dermatitis alérgica de contacto, causa no especificada</option>
+                        <option value="L24.9">L24.9 - Dermatitis de contacto irritativa, causa no especificada</option>
+                        <option value="L25.9">L25.9 - Dermatitis de contacto, forma no especificada</option>
+                        <option value="L30.9">L30.9 - Dermatitis, no especificada</option>
 
-                        <!-- Número de Lesiones -->
-                        <div class="bg-white p-4 rounded-lg border border-gray-200">
-                            <h4 class="font-bold text-xs uppercase text-gray-600 mb-2 border-b pb-1">Número de Lesiones</h4>
-                            <div class="space-y-1.5 text-sm">
-                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Única</label>
-                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Escasas</label>
-                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Múltiples</label>
-                                <label class="flex items-center gap-2"><input type="radio" name="num_lesions" class="accent-black"> Innumerables</label>
-                            </div>
-                        </div>
-                    </div>
+                        <!-- Psoriasis -->
+                        <option value="L40.0">L40.0 - Psoriasis vulgar</option>
+                        <option value="L40.8">L40.8 - Otras psoriasis</option>
+                        <option value="L40.9">L40.9 - Psoriasis, no especificada</option>
 
-                    <!-- Morphología adicional -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-4 rounded-lg border border-gray-200">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Tamaño</label>
-                            <input type="text" placeholder="Ej: 2x3 cm" class="w-full border border-gray-300 rounded p-2 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Bordes</label>
-                            <select class="w-full border border-gray-300 rounded p-2 text-sm">
-                                <option>Bien definidos</option>
-                                <option>Mal definidos</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Superficie</label>
-                            <select class="w-full border border-gray-300 rounded p-2 text-sm">
-                                <option>Lisa</option>
-                                <option>Verrugosa</option>
-                                <option>Descamativa</option>
-                                <option>Costrosa</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Consistencia</label>
-                            <select class="w-full border border-gray-300 rounded p-2 text-sm">
-                                <option>Blanda</option>
-                                <option>Firme</option>
-                                <option>Dura</option>
-                            </select>
-                        </div>
-                    </div>
+                        <!-- Rosácea -->
+                        <option value="L71.9">L71.9 - Rosácea, no especificada</option>
 
-                    <!-- Hallazgos Libres -->
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-gray-700 mb-2">Hallazgos y Descripción Semiológica Completa</label>
-                        <textarea rows="5" class="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm" placeholder="Escriba los hallazgos detallados de la dermatoscopia u otros hallazgos clínicos..."></textarea>
-                    </div>
+                        <!-- Urticaria -->
+                        <option value="L50.9">L50.9 - Urticaria, no especificada</option>
 
+                        <!-- Alteraciones de pigmentación -->
+                        <option value="L80">L80 - Vitíligo</option>
+                        <option value="L81.0">L81.0 - Hiperpigmentación postinflamatoria</option>
+                        <option value="L81.1">L81.1 - Cloasma</option>
+                        <option value="L81.9">L81.9 - Trastorno de la pigmentación, no especificado</option>
+
+                        <!-- Trastornos de queratinización -->
+                        <option value="L85.3">L85.3 - Xerosis cutánea</option>
+                        <option value="L85.8">L85.8 - Otros trastornos epidérmicos especificados</option>
+                        <option value="L85.9">L85.9 - Trastorno epidérmico, no especificado</option>
+
+                        <!-- Infecciones de piel -->
+                        <option value="B35.4">B35.4 - Tiña del cuerpo</option>
+                        <option value="B35.9">B35.9 - Dermatofitosis, no especificada</option>
+                        <option value="B36.9">B36.9 - Micosis superficial, no especificada</option>
+                        <option value="B07.9">B07.9 - Verruga vírica, no especificada</option>
+                        <option value="B08.1">B08.1 - Molusco contagioso</option>
+
+                        <!-- Infecciones bacterianas -->
+                        <option value="L01.0">L01.0 - Impétigo</option>
+                        <option value="L02.9">L02.9 - Absceso cutáneo, furúnculo y carbunco, sitio no especificado</option>
+                        <option value="L03.9">L03.9 - Celulitis, sitio no especificado</option>
+
+                        <!-- Lesiones pigmentadas y nevos -->
+                        <option value="D22.9">D22.9 - Nevo melanocítico, sitio no especificado</option>
+                        <option value="D23.9">D23.9 - Otros tumores benignos de la piel, sitio no especificado</option>
+
+                        <!-- Tumores malignos de piel -->
+                        <option value="C43.9">C43.9 - Melanoma maligno de piel, no especificado</option>
+                        <option value="C44.9">C44.9 - Tumor maligno de la piel, no especificado</option>
+
+                        <!-- Alopecia -->
+                        <option value="L63.9">L63.9 - Alopecia areata, no especificada</option>
+                        <option value="L64.9">L64.9 - Alopecia androgénica, no especificada</option>
+                        <option value="L65.9">L65.9 - Pérdida no cicatricial del cabello, no especificada</option>
+
+                        <!-- Uñas -->
+                        <option value="L60.0">L60.0 - Uña encarnada</option>
+                        <option value="L60.8">L60.8 - Otros trastornos de las uñas</option>
+                        <option value="L60.9">L60.9 - Trastorno de la uña, no especificado</option>
+
+                        <!-- Cicatrices -->
+                        <option value="L90.5">L90.5 - Cicatrices y fibrosis de la piel</option>
+
+                        <!-- Otros -->
+                        <option value="L98.9">L98.9 - Trastorno de la piel y del tejido subcutáneo, no especificado</option>
+                    </select>
+                </div>                
+            </section>           
+
+            <!-- 11. PLAN DE MANEJO -->
+            <section class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-black pb-2">
+                    <i data-lucide="search" class="w-6 h-6 text-black"></i>
+                    <h2 class="text-lg font-bold text-black uppercase tracking-wider">11. Plan de Manejo</h2>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-8">                    
+                    <textarea rows="15" class="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm" placeholder="Descripción del plan de tratamiento y cuidado..."></textarea>
                 </div>
             </section>
 

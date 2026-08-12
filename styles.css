@@ -1,0 +1,14 @@
+input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #000000 !important;
+            ring: 2px #000000;
+        }
+
+.nav-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
